@@ -8,10 +8,14 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const LINE =
   "My Bash script ran flawlessly for a year — then someone named a file 'My Report (final).pdf' and production became a cautionary tale.";
 
+// The gate also rejects a line that is only whitespace, so guard the
+// edges too: a leading or trailing space would still pass the length
+// check but would not be the clean one-line text the judge is shown.
 if (
   LINE.length < 1 ||
   LINE.length > 160 ||
   LINE.trim().length === 0 ||
+  LINE !== LINE.trim() ||
   LINE.includes("\n")
 ) {
   throw new Error(`entry must be one line of 1-160 characters, got ${LINE.length}`);
